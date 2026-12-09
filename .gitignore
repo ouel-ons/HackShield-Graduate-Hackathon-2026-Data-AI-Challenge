@@ -49,3 +49,26 @@ data/vehide/*
 .DS_Store
 Thumbs.db
 EOF
+cat >> .gitignore <<'EOF'
+
+# External datasets and model artifacts
+/data/external/
+/models/
+/runs/
+*.pt
+*.pth
+*.onnx
+*.safetensors
+
+# Python development artifacts
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local caches
+.cache/
+EOF

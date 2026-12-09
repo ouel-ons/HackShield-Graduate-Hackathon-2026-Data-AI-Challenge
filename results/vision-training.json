@@ -1,0 +1,17 @@
+{
+  "base_model": "yolo11n.pt",
+  "device": "cpu",
+  "epochs": 3,
+  "image_size": 320,
+  "batch_size": 4,
+  "training_seconds": 120.62414278399956,
+  "training_minutes": 2.010402379733326,
+  "best_weights": "/home/ouel-ons/Hackshield_hackathon/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/runs/detect/runs/damage/vehide-pilot/weights/best.pt",
+  "validation_metrics": {
+    "metrics/precision(B)": 0.8699748513338845,
+    "metrics/recall(B)": 0.03361344537815126,
+    "metrics/mAP50(B)": 0.008507864699370945,
+    "metrics/mAP50-95(B)": 0.0021199681102847556,
+    "fitness": 0.0021199681102847556
+  }
+}

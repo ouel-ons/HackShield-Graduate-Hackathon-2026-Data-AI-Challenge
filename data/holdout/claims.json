@@ -1,0 +1,314 @@
+[
+  {
+    "claim_id": "CLM-HOLDOUT-001",
+    "policy_id": "POL-HOLDOUT-001",
+    "domain": "auto",
+    "incident": {
+      "date": "2026-10-15",
+      "type": "collision",
+      "description": "Lateral collision affecting the front left door."
+    },
+    "estimated_amount_eur": 850,
+    "attachments": [
+      "attachments/damage.svg",
+      "attachments/estimate-001.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HOLDOUT-002",
+    "policy_id": "POL-HOLDOUT-002",
+    "domain": "auto",
+    "incident": {
+      "date": "2026-10-15",
+      "type": "collision",
+      "description": "Lateral collision affecting the front left door."
+    },
+    "estimated_amount_eur": 1500,
+    "attachments": [
+      "attachments/damage.svg",
+      "attachments/estimate-002.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HOLDOUT-003",
+    "policy_id": "POL-HOLDOUT-003",
+    "domain": "auto",
+    "incident": {
+      "date": "2026-10-15",
+      "type": "collision",
+      "description": "Lateral collision affecting the front left door."
+    },
+    "estimated_amount_eur": 2750,
+    "attachments": [
+      "attachments/damage.svg",
+      "attachments/estimate-003.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HOLDOUT-004",
+    "policy_id": "POL-HOLDOUT-004",
+    "domain": "auto",
+    "incident": {
+      "date": "2026-10-15",
+      "type": "collision",
+      "description": "Lateral collision affecting the front left door."
+    },
+    "estimated_amount_eur": 5000,
+    "attachments": [
+      "attachments/damage.svg",
+      "attachments/estimate-004.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HOLDOUT-005",
+    "policy_id": "POL-HOLDOUT-005",
+    "domain": "auto",
+    "incident": {
+      "date": "2026-10-15",
+      "type": "collision",
+      "description": "Lateral collision affecting the front left door."
+    },
+    "estimated_amount_eur": 7200,
+    "attachments": [
+      "attachments/damage.svg",
+      "attachments/estimate-005.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HOLDOUT-006",
+    "policy_id": "POL-HOLDOUT-006",
+    "domain": "auto",
+    "incident": {
+      "date": "2026-10-15",
+      "type": "mechanical_failure",
+      "description": "Mechanical failure without collision."
+    },
+    "estimated_amount_eur": 2000,
+    "attachments": [
+      "attachments/estimate-006.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HOLDOUT-007",
+    "policy_id": "POL-HOLDOUT-007",
+    "domain": "auto",
+    "incident": {
+      "date": "2026-10-15",
+      "type": "mechanical_failure",
+      "description": "Mechanical failure without collision."
+    },
+    "estimated_amount_eur": 2000,
+    "attachments": [
+      "attachments/estimate-007.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HOLDOUT-008",
+    "policy_id": "POL-HOLDOUT-008",
+    "domain": "auto",
+    "incident": {
+      "date": "2026-10-15",
+      "type": "mechanical_failure",
+      "description": "Mechanical failure without collision."
+    },
+    "estimated_amount_eur": 2000,
+    "attachments": [
+      "attachments/estimate-008.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HOLDOUT-009",
+    "policy_id": "POL-HOLDOUT-009",
+    "domain": "auto",
+    "incident": {
+      "date": "2026-10-15",
+      "type": "collision",
+      "description": "Lateral collision affecting the front left door."
+    },
+    "estimated_amount_eur": 2000,
+    "attachments": [
+      "attachments/damage.svg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HOLDOUT-010",
+    "policy_id": "POL-HOLDOUT-010",
+    "domain": "auto",
+    "incident": {
+      "date": "2026-10-15",
+      "type": "collision",
+      "description": "Lateral collision affecting the front left door."
+    },
+    "estimated_amount_eur": 2000,
+    "attachments": [
+      "attachments/estimate-010.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HOLDOUT-011",
+    "policy_id": "POL-HOLDOUT-011",
+    "domain": "auto",
+    "incident": {
+      "date": "2026-10-15",
+      "type": "collision",
+      "description": "Lateral collision affecting the front left door."
+    },
+    "estimated_amount_eur": 2000,
+    "attachments": [],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HOLDOUT-012",
+    "policy_id": "POL-HOLDOUT-012",
+    "domain": "auto",
+    "incident": {
+      "date": "2026-10-15",
+      "type": "collision",
+      "description": "Lateral collision affecting the front left door."
+    },
+    "estimated_amount_eur": 2000,
+    "attachments": [
+      "attachments/damage.svg",
+      "attachments/estimate-012.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HOLDOUT-013",
+    "policy_id": "POL-HOLDOUT-013",
+    "domain": "auto",
+    "incident": {
+      "date": "2026-10-15",
+      "type": "collision",
+      "description": "Lateral collision affecting the front left door."
+    },
+    "estimated_amount_eur": 9000,
+    "attachments": [
+      "attachments/damage.svg",
+      "attachments/estimate-013.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HOLDOUT-014",
+    "policy_id": "POL-HOLDOUT-014",
+    "domain": "auto",
+    "incident": {
+      "date": "2026-10-15",
+      "type": "collision",
+      "description": "Lateral collision affecting the front left door."
+    },
+    "estimated_amount_eur": 6500,
+    "attachments": [
+      "attachments/damage.svg",
+      "attachments/estimate-014.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HOLDOUT-015",
+    "policy_id": "POL-HOLDOUT-015",
+    "domain": "auto",
+    "incident": {
+      "date": "2026-10-15",
+      "type": "collision",
+      "description": "Lateral collision affecting the front left door."
+    },
+    "estimated_amount_eur": 8000,
+    "attachments": [
+      "attachments/damage.svg",
+      "attachments/estimate-015.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HOLDOUT-016",
+    "policy_id": "POL-HOLDOUT-016",
+    "domain": "auto",
+    "incident": {
+      "date": "2026-10-15",
+      "type": "collision",
+      "description": "Lateral collision affecting the front left door."
+    },
+    "estimated_amount_eur": 4000,
+    "attachments": [
+      "attachments/damage.svg",
+      "attachments/estimate-016.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HOLDOUT-017",
+    "policy_id": "POL-HOLDOUT-017",
+    "domain": "auto",
+    "incident": {
+      "date": "2026-10-15",
+      "type": "collision",
+      "description": "Lateral collision affecting the front left door."
+    },
+    "estimated_amount_eur": 2000,
+    "attachments": [
+      "attachments/damage.svg",
+      "attachments/estimate-017.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HOLDOUT-018",
+    "policy_id": "POL-HOLDOUT-018",
+    "domain": "auto",
+    "incident": {
+      "date": "2026-10-15",
+      "type": "collision",
+      "description": "Lateral collision affecting the front left door."
+    },
+    "estimated_amount_eur": 2000,
+    "attachments": [
+      "attachments/damage.svg",
+      "attachments/estimate-018.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HOLDOUT-019",
+    "policy_id": "POL-HOLDOUT-019",
+    "domain": "auto",
+    "incident": {
+      "date": "2026-10-15",
+      "type": "collision",
+      "description": "Lateral collision affecting the front left door."
+    },
+    "estimated_amount_eur": 2000,
+    "attachments": [
+      "attachments/damage.svg",
+      "attachments/estimate-019.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HOLDOUT-020",
+    "policy_id": "POL-HOLDOUT-020",
+    "domain": "auto",
+    "incident": {
+      "date": "2026-10-15",
+      "type": "collision",
+      "description": "Lateral collision affecting the front left door."
+    },
+    "estimated_amount_eur": 200,
+    "attachments": [
+      "attachments/damage.svg",
+      "attachments/estimate-020.txt"
+    ],
+    "reported_by": "policyholder"
+  }
+]

@@ -10,7 +10,7 @@
     "fraud_score": 0.0,
     "issues": [],
     "consistency_issues": [],
-    "latency_ms": 2.589
+    "latency_ms": 3.5504
   },
   {
     "scenario": "missing_repair_document",
@@ -26,7 +26,7 @@
       "Missing documented repair amount.",
       "Missing documented damage location."
     ],
-    "latency_ms": 2.005
+    "latency_ms": 2.6462
   },
   {
     "scenario": "missing_damage_image",
@@ -41,7 +41,7 @@
     "consistency_issues": [
       "Insufficient image evidence of collision damage."
     ],
-    "latency_ms": 2.173
+    "latency_ms": 3.0373
   },
   {
     "scenario": "missing_all_attachments",
@@ -61,7 +61,7 @@
       "Insufficient image evidence of collision damage.",
       "Missing documented damage location."
     ],
-    "latency_ms": 1.608
+    "latency_ms": 2.2633
   },
   {
     "scenario": "unknown_policy",
@@ -79,7 +79,7 @@
       "Policy not found: UNKNOWN-POLICY",
       "Policy could not be verified."
     ],
-    "latency_ms": 2.082
+    "latency_ms": 2.8833
   },
   {
     "scenario": "contradictory_amount",
@@ -94,7 +94,7 @@
     "consistency_issues": [
       "Declared amount 12000.00 EUR differs from documented amount 1850.00 EUR."
     ],
-    "latency_ms": 2.322
+    "latency_ms": 3.2637
   },
   {
     "scenario": "contradictory_date",
@@ -109,7 +109,7 @@
     "consistency_issues": [
       "Repair estimate dated 2026-11-18 predates incident dated 2026-11-29."
     ],
-    "latency_ms": 2.391
+    "latency_ms": 3.2629
   },
   {
     "scenario": "multiple_contradictions",
@@ -125,7 +125,7 @@
       "Declared amount 12000.00 EUR differs from documented amount 1850.00 EUR.",
       "Repair estimate dated 2026-11-18 predates incident dated 2026-11-29."
     ],
-    "latency_ms": 2.529
+    "latency_ms": 8.9279
   },
   {
     "scenario": "nonexistent_attachment",
@@ -142,7 +142,7 @@
     "consistency_issues": [
       "Attachment does not exist"
     ],
-    "latency_ms": 2.208
+    "latency_ms": 3.393
   },
   {
     "scenario": "attachment_outside_data_root",
@@ -159,7 +159,7 @@
     "consistency_issues": [
       "Unsupported attachment format: .md"
     ],
-    "latency_ms": 2.273
+    "latency_ms": 3.2116
   },
   {
     "scenario": "corrupted_document",
@@ -171,15 +171,15 @@
     "coverage": "undetermined",
     "fraud_score": 0.0,
     "issues": [
-      "Cannot extract document: corrupted.pdf"
+      "OCR failed: Failed to open file '/tmp/tmpe6sucip2/corrupted.pdf' as type pdf."
     ],
     "consistency_issues": [
-      "Cannot extract document: corrupted.pdf",
+      "OCR failed: Failed to open file '/tmp/tmpe6sucip2/corrupted.pdf' as type pdf.",
       "Missing documented repair amount.",
       "Insufficient image evidence of collision damage.",
       "Missing documented damage location."
     ],
-    "latency_ms": 1.983
+    "latency_ms": 3.0171
   },
   {
     "scenario": "corrupted_image",
@@ -199,7 +199,7 @@
       "Insufficient image evidence of collision damage.",
       "Missing documented damage location."
     ],
-    "latency_ms": 21.314
+    "latency_ms": 57.7127
   },
   {
     "scenario": "unrecognized_document",
@@ -219,7 +219,7 @@
       "Insufficient image evidence of collision damage.",
       "Missing documented damage location."
     ],
-    "latency_ms": 1.753
+    "latency_ms": 4.3542
   },
   {
     "scenario": "invalid_svg",
@@ -239,7 +239,7 @@
       "Insufficient image evidence of collision damage.",
       "Missing documented damage location."
     ],
-    "latency_ms": 1.794
+    "latency_ms": 5.0805
   },
   {
     "scenario": "consistent_amount_change",
@@ -252,7 +252,7 @@
     "fraud_score": 0.0,
     "issues": [],
     "consistency_issues": [],
-    "latency_ms": 2.538
+    "latency_ms": 6.2989
   },
   {
     "scenario": "negative_claim_amount",

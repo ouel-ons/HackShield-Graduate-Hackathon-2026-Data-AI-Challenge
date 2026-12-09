@@ -7,15 +7,23 @@ dependencies = [
     "defusedxml>=0.7.1",
     "fastapi>=0.166.0",
     "jsonschema>=4.26.0",
+    "kagglehub>=1.0.3",
     "numpy>=2.5.5",
     "pandas>=3.1.2",
     "pillow>=13.0.0",
     "plotly>=7.2.0",
     "pydantic>=2.14.4",
     "pymupdf>=2.2",
+    "pytesseract>=0.3.13",
+    "pyyaml>=6.0.4",
     "requests>=2.34.2",
     "rich>=15.0.0",
+    "scikit-learn>=1.9.1",
+    "sentence-transformers>=6.3.0",
     "streamlit>=1.68.0",
+    "torch>=2.15.0",
+    "torchvision>=0.29.2",
+    "ultralytics>=8.4.231",
     "uvicorn>=0.56.0",
 ]
 
@@ -27,3 +35,12 @@ dev = [
     "pytest-cov>=7.1.0",
     "ruff>=0.17.6",
 ]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }

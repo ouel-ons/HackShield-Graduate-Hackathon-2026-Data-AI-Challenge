@@ -66,8 +66,17 @@ clean:
 	rm -rf htmlcov .coverage
 	find src tests -type d -name "__pycache__" \
 		-prune -exec rm -rf {} +
-.PHONY: api dashboard evaluate
+.PHONY: api dashboard evaluate train-vision evaluate-vision evaluate-holdout
 
+evaluate-holdout:
+	$(UV) run python -m evaluation.generate_holdout
+	$(UV) run python -m evaluation.holdout_benchmark
+
+train-vision:
+	$(UV) run python scripts/train_damage.py
+
+evaluate-vision:
+	$(UV) run python scripts/evaluate_damage.py
 evaluate:
 	$(UV) run python -m evaluation.benchmark
 dashboard:

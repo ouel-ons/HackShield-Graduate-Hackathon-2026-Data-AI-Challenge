@@ -1,5 +1,5 @@
 claim_id,expected_coverage,predicted_coverage,coverage_correct,expected_route,predicted_route,route_correct,expected_risk,predicted_risk,risk_correct,fraud_score,citations_valid,required_clauses_present,missing_clauses,latency_ms
-CLM-SYN-001,covered,covered,True,automatic,automatic,True,low,low,True,0.0,True,True,[],2.926
-CLM-SYN-002,undetermined,undetermined,True,human_review,human_review,True,unknown,unknown,True,0.0,True,True,[],1.919
-CLM-SYN-003,undetermined,undetermined,True,fraud_review,fraud_review,True,high,high,True,0.75,True,True,[],2.429
-CLM-SYN-004,not_covered,not_covered,True,automatic,automatic,True,low,low,True,0.0,True,True,[],1.888
+CLM-SYN-001,covered,covered,True,automatic,automatic,True,low,low,True,0.0,True,True,[],4.5115
+CLM-SYN-002,undetermined,undetermined,True,human_review,human_review,True,unknown,unknown,True,0.0,True,True,[],2.6915
+CLM-SYN-003,undetermined,undetermined,True,fraud_review,fraud_review,True,high,high,True,0.75,True,True,[],3.433
+CLM-SYN-004,not_covered,not_covered,True,automatic,automatic,True,low,low,True,0.0,True,True,[],2.7421
