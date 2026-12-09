@@ -1,8 +1,9 @@
-"""End-to-end VeriClaim processing pipeline."""
+"""Deterministic orchestration of the VeriClaim processing pipeline."""
 
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from time import perf_counter
+from typing import Any
 
 from src.agents.document import DocumentAgent
 from src.agents.form import FormAgent
@@ -11,6 +12,7 @@ from src.decision.arbiter import BlindArbiter
 from src.decision.auditor import ConsistencyAuditor
 from src.evidence import EvidenceManager, validate_citations
 from src.fraud.scorer import FraudScorer
+from src.fraud.signals import FraudSignalDetector
 from src.ingestion import IngestionResult
 from src.models import Decision, EvidenceStore
 from src.retrieval.reasoner import ContractReasoner
@@ -18,7 +20,7 @@ from src.retrieval.reasoner import ContractReasoner
 
 @dataclass
 class ProcessingIssue:
-    """Observable pipeline failure."""
+    """An observable issue encountered during claim processing."""
 
     stage: str
     code: str
@@ -28,18 +30,23 @@ class ProcessingIssue:
 
 @dataclass
 class ProcessingResult:
-    """Complete output of a claim-processing operation."""
+    """Complete structured result of a claim investigation."""
 
     claim_id: str
     status: str
     evidence_store: EvidenceStore | None = None
     decision: Decision | None = None
+
     issues: list[ProcessingIssue] = field(default_factory=list)
+
     timings_ms: dict[str, float] = field(default_factory=dict)
+
     total_time_ms: float = 0.0
 
-    def to_dict(self) -> dict:
-        """Return a JSON-compatible processing result."""
+    fraud_trace: list[dict[str, Any]] = field(default_factory=list)
+
+    def to_dict(self) -> dict[str, Any]:
+        """Convert the processing result into JSON-compatible data."""
 
         return {
             "claim_id": self.claim_id,
@@ -57,6 +64,7 @@ class ProcessingResult:
                 if self.decision is not None
                 else None
             ),
+            "fraud_trace": self.fraud_trace,
             "issues": [asdict(issue) for issue in self.issues],
             "timings_ms": self.timings_ms,
             "total_time_ms": self.total_time_ms,
@@ -64,7 +72,7 @@ class ProcessingResult:
 
 
 class VeriClaimPipeline:
-    """Deterministic orchestration of specialized agents."""
+    """Coordinate specialists and enforce the evidence boundary."""
 
     def __init__(
         self,
@@ -73,9 +81,13 @@ class VeriClaimPipeline:
     ) -> None:
         self.form_agent = FormAgent()
         self.document_agent = DocumentAgent()
-        self.vision_agent = vision_agent or VisionAgent()
-        self.reasoner = reasoner or ContractReasoner()
+
+        self.vision_agent = vision_agent if vision_agent is not None else VisionAgent()
+
+        self.reasoner = reasoner if reasoner is not None else ContractReasoner()
+
         self.fraud_scorer = FraudScorer()
+        self.fraud_detector = FraudSignalDetector()
         self.auditor = ConsistencyAuditor()
         self.arbiter = BlindArbiter()
 
@@ -83,29 +95,38 @@ class VeriClaimPipeline:
         self,
         ingestion: IngestionResult,
     ) -> ProcessingResult:
-        """Process one validated claim."""
+        """Process one claim through the complete pipeline."""
 
-        started = perf_counter()
+        pipeline_started = perf_counter()
 
         claim = ingestion.claim
         policy = ingestion.policy
+
+        manager = EvidenceManager(claim.claim_id)
 
         result = ProcessingResult(
             claim_id=claim.claim_id,
             status="processing",
         )
 
-        manager = EvidenceManager(claim.claim_id)
+        stage = "initialization"
 
         def record_time(
-            stage: str,
-            start: float,
+            name: str,
+            started: float,
         ) -> None:
-            elapsed = (perf_counter() - start) * 1000
+            """Record elapsed processing time in milliseconds."""
 
-            result.timings_ms[stage] = round(
-                result.timings_ms.get(stage, 0.0) + elapsed,
-                3,
+            elapsed = (perf_counter() - started) * 1000
+
+            previous = result.timings_ms.get(
+                name,
+                0.0,
+            )
+
+            result.timings_ms[name] = round(
+                previous + elapsed,
+                4,
             )
 
         def add_issue(
@@ -114,6 +135,8 @@ class VeriClaimPipeline:
             message: str,
             source: str | None = None,
         ) -> None:
+            """Record a structured processing issue."""
+
             result.issues.append(
                 ProcessingIssue(
                     stage=stage,
@@ -123,158 +146,256 @@ class VeriClaimPipeline:
                 )
             )
 
-        for issue in ingestion.issues:
-            add_issue(
-                "ingestion",
-                issue.code,
-                issue.message,
-                issue.source,
-            )
-
         try:
-            # 1. Form extraction
+            # ==========================================
+            # STAGE 1: INGESTION ISSUES
+            # ==========================================
+
+            stage = "ingestion"
+            started = perf_counter()
+
+            for issue in ingestion.issues:
+                add_issue(
+                    stage="ingestion",
+                    code=issue.code,
+                    message=issue.message,
+                    source=issue.source,
+                )
+
+            record_time(stage, started)
+
+            # ==========================================
+            # STAGE 2: FORM EXTRACTION
+            # ==========================================
+
             stage = "form"
-            start = perf_counter()
+            started = perf_counter()
 
-            manager.extend(self.form_agent.extract(claim))
+            try:
+                form_evidences = self.form_agent.extract(claim)
 
-            record_time(stage, start)
+                manager.extend(form_evidences)
 
-            # 2. Specialized attachment extraction
+            finally:
+                record_time(stage, started)
+
+            # ==========================================
+            # STAGE 3: MULTIMODAL EXTRACTION
+            # ==========================================
+
             stage = "attachments"
-            start = perf_counter()
+            attachments_started = perf_counter()
 
             for attachment in claim.attachments:
                 path = Path(attachment.path)
 
                 agent_stage = f"agent_{attachment.type}"
 
-                agent_start = perf_counter()
+                agent_started = perf_counter()
 
                 try:
                     if attachment.type == "pdf":
-                        extracted = self.document_agent.extract(path)
+                        evidences = self.document_agent.extract(path)
 
                     elif attachment.type == "image":
-                        extracted = self.vision_agent.extract(path)
+                        evidences = self.vision_agent.extract(path)
 
                     else:
                         add_issue(
-                            agent_stage,
-                            "unsupported_modality",
-                            "No agent configured for this modality",
-                            path.name,
+                            stage=agent_stage,
+                            code="unsupported_modality",
+                            message=(f"Unsupported attachment type: {attachment.type}"),
+                            source=path.name,
                         )
+
                         continue
 
-                    manager.extend(extracted)
+                    manager.extend(evidences)
 
                 except Exception as exc:  # noqa: BLE001
                     add_issue(
-                        agent_stage,
-                        "extraction_failed",
-                        str(exc),
-                        path.name,
+                        stage=agent_stage,
+                        code="extraction_failed",
+                        message=str(exc),
+                        source=path.name,
                     )
 
                 finally:
                     record_time(
                         agent_stage,
-                        agent_start,
+                        agent_started,
                     )
 
-            record_time(stage, start)
+            record_time(
+                stage,
+                attachments_started,
+            )
 
-            # 3. Contract retrieval and policy extraction
+            # ==========================================
+            # STAGE 4: CONTRACT RETRIEVAL
+            # ==========================================
+
             stage = "contract"
-            start = perf_counter()
+            started = perf_counter()
 
             try:
-                manager.extend(
-                    self.reasoner.analyze(
-                        claim,
-                        policy,
-                    )
+                contract_evidences = self.reasoner.analyze(
+                    claim,
+                    policy,
                 )
+
+                manager.extend(contract_evidences)
 
             except Exception as exc:  # noqa: BLE001
                 add_issue(
-                    stage,
-                    "contract_failed",
-                    str(exc),
+                    stage=stage,
+                    code="contract_failed",
+                    message=str(exc),
                 )
 
-            record_time(stage, start)
+            finally:
+                record_time(stage, started)
 
-            # 4. Fraud assessment
+            # ==========================================
+            # STAGE 5: FRAUD ASSESSMENT
+            # ==========================================
+
             stage = "fraud"
-            start = perf_counter()
+            started = perf_counter()
 
-            fraud, additional = self.fraud_scorer.assess(manager.all())
+            try:
+                evidences = manager.all()
 
-            manager.extend(additional)
+                fraud, additional_evidences = self.fraud_scorer.assess(evidences)
 
-            record_time(stage, start)
+                manager.extend(additional_evidences)
 
-            # 5. Consistency auditing
+                # Preserve structured fraud signals.
+                signals = self.fraud_detector.detect(evidences)
+
+                valid_ids = {evidence.evidence_id for evidence in manager.all()}
+
+                for signal in signals:
+                    if not signal.evidence_ids:
+                        raise ValueError(f"Fraud signal has no evidence: {signal.code}")
+
+                    if not set(signal.evidence_ids).issubset(valid_ids):
+                        raise ValueError(
+                            f"Invalid fraud evidence reference: {signal.code}"
+                        )
+
+                result.fraud_trace = [
+                    {
+                        "code": signal.code,
+                        "description": signal.description,
+                        "weight": signal.weight,
+                        "evidence_ids": list(signal.evidence_ids),
+                    }
+                    for signal in signals
+                ]
+
+            finally:
+                record_time(stage, started)
+
+            # ==========================================
+            # STAGE 6: CONSISTENCY AUDIT
+            # ==========================================
+
             stage = "consistency"
-            start = perf_counter()
+            started = perf_counter()
 
-            consistency = self.auditor.audit(
-                manager.all(),
-                ingestion_issues=[issue.message for issue in ingestion.issues],
-                extraction_issues=[
+            try:
+                ingestion_issues = [
+                    issue.message
+                    for issue in result.issues
+                    if issue.stage == "ingestion"
+                ]
+
+                extraction_issues = [
                     issue.message
                     for issue in result.issues
                     if issue.stage != "ingestion"
-                ],
-            )
+                ]
 
-            record_time(stage, start)
+                consistency = self.auditor.audit(
+                    manager.all(),
+                    ingestion_issues=ingestion_issues,
+                    extraction_issues=extraction_issues,
+                )
 
-            # 6. Validated EvidenceStore
+            finally:
+                record_time(stage, started)
+
+            # ==========================================
+            # STAGE 7: VALIDATED EVIDENCE STORE
+            # ==========================================
+
             stage = "evidence_store"
-            start = perf_counter()
+            started = perf_counter()
 
-            store = manager.build(
-                fraud=fraud,
-                consistency=consistency,
-            )
+            try:
+                store = manager.build(
+                    fraud=fraud,
+                    consistency=consistency,
+                )
 
-            result.evidence_store = store
+                result.evidence_store = store
 
-            record_time(stage, start)
+            finally:
+                record_time(stage, started)
 
-            # 7. Blind arbiter
+            # ==========================================
+            # STAGE 8: BLIND ARBITRATION
+            # ==========================================
+
             stage = "arbiter"
-            start = perf_counter()
+            started = perf_counter()
 
-            decision = self.arbiter.decide(store)
+            try:
+                # The arbiter receives only the validated
+                # EvidenceStore, never the raw claim,
+                # policy object or attachment paths.
+                decision = self.arbiter.decide(store)
 
-            record_time(stage, start)
+            finally:
+                record_time(stage, started)
 
-            # 8. Final citation validation
+            # ==========================================
+            # STAGE 9: CITATION VALIDATION
+            # ==========================================
+
             stage = "citations"
-            start = perf_counter()
+            started = perf_counter()
 
-            validate_citations(
-                decision,
-                store,
-            )
+            try:
+                validate_citations(
+                    decision,
+                    store,
+                )
 
+            finally:
+                record_time(stage, started)
+
+            # Publish the decision only after validation.
             result.decision = decision
 
-            record_time(stage, start)
+            # ==========================================
+            # STAGE 10: FINAL STATUS
+            # ==========================================
 
-            result.status = (
-                "needs_human_review" if decision.needs_human_review else "completed"
-            )
+            if decision.needs_human_review:
+                result.status = "needs_human_review"
+
+            else:
+                result.status = "completed"
 
         except Exception as exc:  # noqa: BLE001
+            code = "citation_invalid" if stage == "citations" else "processing_failed"
+
             add_issue(
-                stage,
-                ("citation_invalid" if stage == "citations" else "processing_failed"),
-                str(exc),
+                stage=stage,
+                code=code,
+                message=str(exc),
             )
 
             result.status = "failed"
@@ -282,16 +403,16 @@ class VeriClaimPipeline:
 
         finally:
             result.total_time_ms = round(
-                (perf_counter() - started) * 1000,
-                3,
+                (perf_counter() - pipeline_started) * 1000,
+                4,
             )
 
         return result
 
     def process_batch(
         self,
-        claims: list[IngestionResult],
+        ingestions: list[IngestionResult],
     ) -> list[ProcessingResult]:
-        """Process claims independently."""
+        """Process multiple claims independently."""
 
-        return [self.process(claim) for claim in claims]
+        return [self.process(ingestion) for ingestion in ingestions]
