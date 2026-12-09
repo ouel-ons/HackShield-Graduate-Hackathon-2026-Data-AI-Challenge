@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pymupdf
 
+from src.agents.ocr import OCREngine, OCRExtractionError
 from src.config import MAX_ATTACHMENT_SIZE
 from src.models import Evidence
 
@@ -138,7 +139,7 @@ class DocumentAgent:
     def extract(self, path: Path) -> list[Evidence]:
         """Extract independently traceable document observations."""
 
-        text = self.read(path)
+        text, extraction_method, confidence = self.read_with_ocr(path)
 
         digest = hashlib.sha256(path.read_bytes()).hexdigest()[:12]
 
@@ -157,11 +158,13 @@ class DocumentAgent:
                     source_type="pdf",
                     source_ref=(f"{path.name}#chars={match.start()}:{match.end()}"),
                     claim=statement,
-                    confidence=1.0,
+                    confidence=confidence,
                     attributes={
                         **attributes,
                         "document_hash": digest,
                         "source_text": match.group(0),
+                        "extraction_method": extraction_method,
+                        "ocr_used": extraction_method == "tesseract_ocr",
                     },
                 )
             )
@@ -222,3 +225,34 @@ class DocumentAgent:
             raise DocumentExtractionError("No supported repair fields were extracted")
 
         return evidences
+
+    def read_with_ocr(
+        self,
+        path: Path,
+    ) -> tuple[str, str, float]:
+        """Read native text or fall back to OCR."""
+
+        try:
+            text = self.read(path)
+
+            if text.strip():
+                return text, "native_text", 1.0
+
+        except DocumentExtractionError:
+            if path.suffix.lower() != ".pdf":
+                raise
+
+        if path.suffix.lower() != ".pdf":
+            raise DocumentExtractionError("No readable document text")
+
+        try:
+            result = OCREngine().extract_pdf(path)
+
+        except OCRExtractionError as exc:
+            raise DocumentExtractionError(f"OCR failed: {exc}") from exc
+
+        return (
+            result.text,
+            "tesseract_ocr",
+            result.confidence,
+        )
