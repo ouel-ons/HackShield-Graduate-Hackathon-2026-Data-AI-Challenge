@@ -206,3 +206,4 @@ Future work includes independently annotated claim evaluation, calibrated risk s
 Challenge organized by AXA GBS Morocco, École Centrale Casablanca and SecDojo. Original challenge materials and the official evidence schema are retained in the repository.
 
 Submission branch: `BRANCH_DeepCore`.
+
