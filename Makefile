@@ -23,6 +23,8 @@ help:
 	@echo "make fix       Fix lint and formatting issues"
 	@echo "make check     Run lint and tests"
 	@echo "make clean     Remove generated caches"
+	@echo "make api       Start the REST API server"
+	@echo "make dashboard Start the investigation dashboard"
 
 install:
 	$(UV) sync --frozen
@@ -47,14 +49,14 @@ coverage:
 		--cov-report=html
 
 lint:
-	$(UV) run ruff check src tests main.py
+	$(UV) run ruff check src tests dashboard main.py
 
 format:
-	$(UV) run ruff format src tests main.py
+	$(UV) run ruff format src tests dashboard main.py
 
 fix:
-	$(UV) run ruff check src tests main.py --fix
-	$(UV) run ruff format src tests main.py
+	$(UV) run ruff check src tests dashboard main.py --fix
+	$(UV) run ruff format src tests dashboard main.py
 
 check: lint test
 
@@ -63,3 +65,9 @@ clean:
 	rm -rf htmlcov .coverage
 	find src tests -type d -name "__pycache__" \
 		-prune -exec rm -rf {} +
+.PHONY: api dashboard
+
+dashboard:
+	$(UV) run python -m streamlit run dashboard/app.py
+api:
+	$(UV) run uvicorn src.api:app --host 127.0.0.1 --port 8000
