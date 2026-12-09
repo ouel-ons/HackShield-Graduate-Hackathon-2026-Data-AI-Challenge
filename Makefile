@@ -25,6 +25,7 @@ help:
 	@echo "make clean     Remove generated caches"
 	@echo "make api       Start the REST API server"
 	@echo "make dashboard Start the investigation dashboard"
+	@echo "make evaluate  Run evaluation and robustness benchmarks"
 
 install:
 	$(UV) sync --frozen
@@ -49,14 +50,14 @@ coverage:
 		--cov-report=html
 
 lint:
-	$(UV) run ruff check src tests dashboard main.py
+	$(UV) run ruff check src tests dashboard evaluation main.py
 
 format:
-	$(UV) run ruff format src tests dashboard main.py
+	$(UV) run ruff format src tests dashboard evaluation main.py
 
 fix:
-	$(UV) run ruff check src tests dashboard main.py --fix
-	$(UV) run ruff format src tests dashboard main.py
+	$(UV) run ruff check src tests dashboard evaluation main.py --fix
+	$(UV) run ruff format src tests dashboard evaluation main.py
 
 check: lint test
 
@@ -65,8 +66,10 @@ clean:
 	rm -rf htmlcov .coverage
 	find src tests -type d -name "__pycache__" \
 		-prune -exec rm -rf {} +
-.PHONY: api dashboard
+.PHONY: api dashboard evaluate
 
+evaluate:
+	$(UV) run python -m evaluation.benchmark
 dashboard:
 	$(UV) run python -m streamlit run dashboard/app.py
 api:
