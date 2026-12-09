@@ -8,10 +8,10 @@ from jsonschema import validate
 from pydantic import ValidationError
 
 from src.models import (
+    ConsistencyAssessment,
     Evidence,
     EvidenceStore,
     FraudAssessment,
-    ConsistencyAssessment,
     Policy,
 )
 
