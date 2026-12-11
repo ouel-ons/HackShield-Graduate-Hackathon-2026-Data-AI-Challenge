@@ -83,3 +83,24 @@ dashboard:
 	$(UV) run python -m streamlit run dashboard/app.py
 api:
 	$(UV) run uvicorn src.api:app --host 127.0.0.1 --port 8000
+.PHONY: frontend frontend-install frontend-build
+
+frontend-install:
+	cd frontend && npm ci
+
+frontend:
+	cd frontend && npm run dev
+
+frontend-build:
+	cd frontend && npm run build
+
+.PHONY: frontend frontend-install frontend-build
+
+frontend-install:
+	cd frontend && npm ci
+
+frontend:
+	cd frontend && npm run dev
+
+frontend-build:
+	cd frontend && npm run build

@@ -1,0 +1,265 @@
+[
+  {
+    "scenario": "baseline_control",
+    "expected_routes": [
+      "automatic"
+    ],
+    "actual_route": "automatic",
+    "passed": true,
+    "coverage": "covered",
+    "fraud_score": 0.0,
+    "issues": [],
+    "consistency_issues": [],
+    "latency_ms": 3.5504
+  },
+  {
+    "scenario": "missing_repair_document",
+    "expected_routes": [
+      "human_review"
+    ],
+    "actual_route": "human_review",
+    "passed": true,
+    "coverage": "undetermined",
+    "fraud_score": 0.0,
+    "issues": [],
+    "consistency_issues": [
+      "Missing documented repair amount.",
+      "Missing documented damage location."
+    ],
+    "latency_ms": 2.6462
+  },
+  {
+    "scenario": "missing_damage_image",
+    "expected_routes": [
+      "human_review"
+    ],
+    "actual_route": "human_review",
+    "passed": true,
+    "coverage": "undetermined",
+    "fraud_score": 0.0,
+    "issues": [],
+    "consistency_issues": [
+      "Insufficient image evidence of collision damage."
+    ],
+    "latency_ms": 3.0373
+  },
+  {
+    "scenario": "missing_all_attachments",
+    "expected_routes": [
+      "human_review"
+    ],
+    "actual_route": "human_review",
+    "passed": true,
+    "coverage": "undetermined",
+    "fraud_score": 0.0,
+    "issues": [
+      "No valid supporting attachments"
+    ],
+    "consistency_issues": [
+      "No valid supporting attachments",
+      "Missing documented repair amount.",
+      "Insufficient image evidence of collision damage.",
+      "Missing documented damage location."
+    ],
+    "latency_ms": 2.2633
+  },
+  {
+    "scenario": "unknown_policy",
+    "expected_routes": [
+      "human_review"
+    ],
+    "actual_route": "human_review",
+    "passed": true,
+    "coverage": "undetermined",
+    "fraud_score": 0.0,
+    "issues": [
+      "Policy not found: UNKNOWN-POLICY"
+    ],
+    "consistency_issues": [
+      "Policy not found: UNKNOWN-POLICY",
+      "Policy could not be verified."
+    ],
+    "latency_ms": 2.8833
+  },
+  {
+    "scenario": "contradictory_amount",
+    "expected_routes": [
+      "fraud_review"
+    ],
+    "actual_route": "fraud_review",
+    "passed": true,
+    "coverage": "undetermined",
+    "fraud_score": 0.4,
+    "issues": [],
+    "consistency_issues": [
+      "Declared amount 12000.00 EUR differs from documented amount 1850.00 EUR."
+    ],
+    "latency_ms": 3.2637
+  },
+  {
+    "scenario": "contradictory_date",
+    "expected_routes": [
+      "fraud_review"
+    ],
+    "actual_route": "fraud_review",
+    "passed": true,
+    "coverage": "undetermined",
+    "fraud_score": 0.35,
+    "issues": [],
+    "consistency_issues": [
+      "Repair estimate dated 2026-11-18 predates incident dated 2026-11-29."
+    ],
+    "latency_ms": 3.2629
+  },
+  {
+    "scenario": "multiple_contradictions",
+    "expected_routes": [
+      "fraud_review"
+    ],
+    "actual_route": "fraud_review",
+    "passed": true,
+    "coverage": "undetermined",
+    "fraud_score": 0.75,
+    "issues": [],
+    "consistency_issues": [
+      "Declared amount 12000.00 EUR differs from documented amount 1850.00 EUR.",
+      "Repair estimate dated 2026-11-18 predates incident dated 2026-11-29."
+    ],
+    "latency_ms": 8.9279
+  },
+  {
+    "scenario": "nonexistent_attachment",
+    "expected_routes": [
+      "human_review"
+    ],
+    "actual_route": "human_review",
+    "passed": true,
+    "coverage": "undetermined",
+    "fraud_score": 0.0,
+    "issues": [
+      "Attachment does not exist"
+    ],
+    "consistency_issues": [
+      "Attachment does not exist"
+    ],
+    "latency_ms": 3.393
+  },
+  {
+    "scenario": "attachment_outside_data_root",
+    "expected_routes": [
+      "human_review"
+    ],
+    "actual_route": "human_review",
+    "passed": true,
+    "coverage": "undetermined",
+    "fraud_score": 0.0,
+    "issues": [
+      "Unsupported attachment format: .md"
+    ],
+    "consistency_issues": [
+      "Unsupported attachment format: .md"
+    ],
+    "latency_ms": 3.2116
+  },
+  {
+    "scenario": "corrupted_document",
+    "expected_routes": [
+      "human_review"
+    ],
+    "actual_route": "human_review",
+    "passed": true,
+    "coverage": "undetermined",
+    "fraud_score": 0.0,
+    "issues": [
+      "OCR failed: Failed to open file '/tmp/tmpe6sucip2/corrupted.pdf' as type pdf."
+    ],
+    "consistency_issues": [
+      "OCR failed: Failed to open file '/tmp/tmpe6sucip2/corrupted.pdf' as type pdf.",
+      "Missing documented repair amount.",
+      "Insufficient image evidence of collision damage.",
+      "Missing documented damage location."
+    ],
+    "latency_ms": 3.0171
+  },
+  {
+    "scenario": "corrupted_image",
+    "expected_routes": [
+      "human_review"
+    ],
+    "actual_route": "human_review",
+    "passed": true,
+    "coverage": "undetermined",
+    "fraud_score": 0.0,
+    "issues": [
+      "Cannot process image: corrupted.png"
+    ],
+    "consistency_issues": [
+      "Cannot process image: corrupted.png",
+      "Missing documented repair amount.",
+      "Insufficient image evidence of collision damage.",
+      "Missing documented damage location."
+    ],
+    "latency_ms": 57.7127
+  },
+  {
+    "scenario": "unrecognized_document",
+    "expected_routes": [
+      "human_review"
+    ],
+    "actual_route": "human_review",
+    "passed": true,
+    "coverage": "undetermined",
+    "fraud_score": 0.0,
+    "issues": [
+      "No supported repair fields were extracted"
+    ],
+    "consistency_issues": [
+      "No supported repair fields were extracted",
+      "Missing documented repair amount.",
+      "Insufficient image evidence of collision damage.",
+      "Missing documented damage location."
+    ],
+    "latency_ms": 4.3542
+  },
+  {
+    "scenario": "invalid_svg",
+    "expected_routes": [
+      "human_review"
+    ],
+    "actual_route": "human_review",
+    "passed": true,
+    "coverage": "undetermined",
+    "fraud_score": 0.0,
+    "issues": [
+      "Invalid SVG root"
+    ],
+    "consistency_issues": [
+      "Invalid SVG root",
+      "Missing documented repair amount.",
+      "Insufficient image evidence of collision damage.",
+      "Missing documented damage location."
+    ],
+    "latency_ms": 5.0805
+  },
+  {
+    "scenario": "consistent_amount_change",
+    "expected_routes": [
+      "automatic"
+    ],
+    "actual_route": "automatic",
+    "passed": true,
+    "coverage": "covered",
+    "fraud_score": 0.0,
+    "issues": [],
+    "consistency_issues": [],
+    "latency_ms": 6.2989
+  },
+  {
+    "scenario": "negative_claim_amount",
+    "expected_routes": [
+      "invalid_input"
+    ],
+    "actual_route": "invalid_input",
+    "passed": true
+  }
+]

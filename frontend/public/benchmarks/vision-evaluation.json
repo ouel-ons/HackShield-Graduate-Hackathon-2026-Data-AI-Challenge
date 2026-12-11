@@ -1,0 +1,24 @@
+{
+  "split": "test",
+  "weights": "runs/detect/runs/damage/vehide-pilot/weights/best.pt",
+  "precision": 0.884938474127014,
+  "recall": 0.031746031746031744,
+  "mAP50": 0.01777228362761272,
+  "mAP50_95": 0.006121722145229294,
+  "speed_ms": {
+    "preprocess": 0.1134538697078824,
+    "inference": 12.041729770426173,
+    "loss": 0.0003191997529938817,
+    "postprocess": 2.0296023300033994
+  },
+  "evaluation_seconds": 5.0779273889929755,
+  "per_class_mAP50_95": {
+    "be_den": 0.0005797613443430306,
+    "missing_part": 0.0009327115324343363,
+    "dent": 0.004035052446069297,
+    "tear": 0.00044489538884930605,
+    "thung": 0.0,
+    "paint_scratch": 0.0006901164614840228,
+    "vo_kinh": 0.03616951784342507
+  }
+}

@@ -111,6 +111,38 @@ Open `http://127.0.0.1:8501`. API documentation is available at `http://127.0.0.
 
 The service is intended for local demonstration, not public deployment.
 
+
+## Intelligence Studio
+
+VeriClaim provides an interactive Next.js dashboard for claim
+investigation, explainable fraud assessment, evidence visualization,
+review routing, and benchmark analysis.
+
+### Quick start
+
+Requirements: Python, uv, Node.js and npm.
+
+```bash
+make install
+make frontend-install
+```
+
+Start the backend:
+
+```bash
+make api
+```
+
+In another terminal:
+
+```bash
+make frontend
+```
+
+Open http://localhost:3000.
+
+The Streamlit dashboard remains available through `make dashboard`.
+
 ## Demonstration cases
 
 | Claim | Coverage | Route | Reason |

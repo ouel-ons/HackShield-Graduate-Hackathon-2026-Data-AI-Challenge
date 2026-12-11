@@ -1,0 +1,169 @@
+{
+  "sample_count": 4,
+  "coverage_accuracy": 1.0,
+  "routing_accuracy": 1.0,
+  "risk_classification_accuracy": 1.0,
+  "automatic_rate": 0.5,
+  "human_review_rate": 0.25,
+  "fraud_review_rate": 0.25,
+  "total_review_rate": 0.5,
+  "failure_rate": 0.0,
+  "fraud_review_classification": {
+    "evaluated_samples": 3,
+    "true_positives": 1,
+    "true_negatives": 2,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "accuracy": 1.0
+  },
+  "citations": {
+    "total": 51,
+    "invalid": 0,
+    "invalid_rate": 0.0,
+    "validation_failures": 0,
+    "required_clause_recall": 1.0
+  },
+  "latency": {
+    "mean_ms": 3.3445,
+    "median_ms": 3.0876,
+    "min_ms": 2.6915,
+    "max_ms": 4.5115,
+    "p95_ms": 4.3497,
+    "total_ms": 13.3781
+  },
+  "coverage_confusion_matrix": {
+    "covered": {
+      "covered": 1,
+      "not_covered": 0,
+      "undetermined": 0
+    },
+    "not_covered": {
+      "covered": 0,
+      "not_covered": 1,
+      "undetermined": 0
+    },
+    "undetermined": {
+      "covered": 0,
+      "not_covered": 0,
+      "undetermined": 2
+    }
+  },
+  "routing_confusion_matrix": {
+    "automatic": {
+      "automatic": 2,
+      "fraud_review": 0,
+      "human_review": 0
+    },
+    "fraud_review": {
+      "automatic": 0,
+      "fraud_review": 1,
+      "human_review": 0
+    },
+    "human_review": {
+      "automatic": 0,
+      "fraud_review": 0,
+      "human_review": 1
+    }
+  },
+  "issues_by_stage": {},
+  "predictions": [
+    {
+      "claim_id": "CLM-SYN-001",
+      "expected_coverage": "covered",
+      "predicted_coverage": "covered",
+      "coverage_correct": true,
+      "expected_route": "automatic",
+      "predicted_route": "automatic",
+      "route_correct": true,
+      "expected_risk": "low",
+      "predicted_risk": "low",
+      "risk_correct": true,
+      "fraud_score": 0.0,
+      "citations_valid": true,
+      "required_clauses_present": true,
+      "missing_clauses": [],
+      "latency_ms": 4.5115
+    },
+    {
+      "claim_id": "CLM-SYN-002",
+      "expected_coverage": "undetermined",
+      "predicted_coverage": "undetermined",
+      "coverage_correct": true,
+      "expected_route": "human_review",
+      "predicted_route": "human_review",
+      "route_correct": true,
+      "expected_risk": "unknown",
+      "predicted_risk": "unknown",
+      "risk_correct": true,
+      "fraud_score": 0.0,
+      "citations_valid": true,
+      "required_clauses_present": true,
+      "missing_clauses": [],
+      "latency_ms": 2.6915
+    },
+    {
+      "claim_id": "CLM-SYN-003",
+      "expected_coverage": "undetermined",
+      "predicted_coverage": "undetermined",
+      "coverage_correct": true,
+      "expected_route": "fraud_review",
+      "predicted_route": "fraud_review",
+      "route_correct": true,
+      "expected_risk": "high",
+      "predicted_risk": "high",
+      "risk_correct": true,
+      "fraud_score": 0.75,
+      "citations_valid": true,
+      "required_clauses_present": true,
+      "missing_clauses": [],
+      "latency_ms": 3.433
+    },
+    {
+      "claim_id": "CLM-SYN-004",
+      "expected_coverage": "not_covered",
+      "predicted_coverage": "not_covered",
+      "coverage_correct": true,
+      "expected_route": "automatic",
+      "predicted_route": "automatic",
+      "route_correct": true,
+      "expected_risk": "low",
+      "predicted_risk": "low",
+      "risk_correct": true,
+      "fraud_score": 0.0,
+      "citations_valid": true,
+      "required_clauses_present": true,
+      "missing_clauses": [],
+      "latency_ms": 2.7421
+    }
+  ],
+  "robustness": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "pass_rate": 1.0
+  },
+  "environment": {
+    "timestamp": "2026-12-09T17:59:10.045515+00:00",
+    "python": "3.12.3",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "processor": "x86_64"
+  },
+  "execution": {
+    "initialization_ms": 3.2015689939726144,
+    "ingestion_ms": 0.9880620054900646,
+    "benchmark_total_ms": 138.37372401030734,
+    "external_model_calls": 0,
+    "external_api_cost_eur": 0.0
+  },
+  "evaluation_protocol": {
+    "dataset": "official_synthetic_development_set",
+    "independent_test_set": false,
+    "reference_labels_used_for_prediction": false,
+    "perturbations_derived_from_development_cases": true,
+    "fraud_scores_calibrated": false,
+    "citation_support_manually_verified": false
+  }
+}
